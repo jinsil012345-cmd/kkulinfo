@@ -46,6 +46,14 @@
   --top-h:100px;
 }
 
+/* ── 숫자 1~6 배지 전용 6색 (번호마다 다른 색 · 흰 숫자 대비 ≥ 4.0) ── */
+[data-num="1"]{--nb:#2563EB;--nb-grad:linear-gradient(160deg,#4C8DF6,#2563EB)}
+[data-num="2"]{--nb:#7C3AED;--nb-grad:linear-gradient(160deg,#9370F4,#7C3AED)}
+[data-num="3"]{--nb:#058A5E;--nb-grad:linear-gradient(160deg,#089066,#058A5E)}
+[data-num="4"]{--nb:#E11D48;--nb-grad:linear-gradient(160deg,#EC5A76,#E11D48)}
+[data-num="5"]{--nb:#D2450C;--nb-grad:linear-gradient(160deg,#E05E1A,#D2450C)}
+[data-num="6"]{--nb:#0A7E99;--nb-grad:linear-gradient(160deg,#0E8FAE,#0A7E99)}
+
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:#F5F8FC;scroll-behavior:smooth;color-scheme:light}
@@ -108,9 +116,9 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.2vw,50px);line-height:1.15;font-weight
 .qbtn[data-cat="edu"]{--cat:#2563EB;--cat-grad:linear-gradient(160deg,#60A5FA,#2563EB)}
 .qbtn[data-cat="move"]{--cat:#059669;--cat-grad:linear-gradient(160deg,#34D399,#059669)}
 .qbtn[data-cat="car"]{--cat:#D97706;--cat-grad:linear-gradient(160deg,#FBBF24,#D97706)}
-.qbtn:hover{border-color:var(--cat);box-shadow:0 18px 30px -20px var(--cat);transform:translateY(-2px)}
+.qbtn:hover{border-color:var(--nb,var(--cat));box-shadow:0 18px 30px -20px var(--nb,var(--cat));transform:translateY(-2px)}
 .qbtn:active{transform:translateY(0)}
-.qb-num{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;background:var(--cat-grad);box-shadow:0 10px 18px -12px var(--cat);letter-spacing:-.03em;line-height:1}
+.qb-num{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;background:var(--nb-grad,var(--cat-grad));box-shadow:0 10px 18px -12px var(--nb,var(--cat));letter-spacing:-.03em;line-height:1}
 .qb-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
 .qb-name{font-size:18px;font-weight:900;letter-spacing:-.025em;color:#0F172A;line-height:1.25;white-space:nowrap}
 .qb-sub{font-size:13px;font-weight:600;color:#5B6B82;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
@@ -120,7 +128,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.2vw,50px);line-height:1.15;font-weight
 @media (max-width:699px){
   .qb-thumb{display:none}
   .qbtn{padding:11px 10px;gap:9px;border-radius:16px}
-  .qb-num{width:36px;height:36px;border-radius:11px;font-size:19px;box-shadow:0 8px 14px -10px var(--cat)}
+  .qb-num{width:36px;height:36px;border-radius:11px;font-size:19px;box-shadow:0 8px 14px -10px var(--nb,var(--cat))}
   .qb-name{font-size:16px;white-space:normal}
   .qb-sub{font-size:11.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 }
@@ -173,9 +181,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.2vw,50px);line-height:1.15;font-weight
 .sr-item:hover{border-color:var(--blue);background:#F8FBFF;transform:translateY(-1px)}
 .sr-thumb{position:relative;flex:0 0 auto;width:104px;aspect-ratio:16/9;border-radius:11px;overflow:hidden;display:block;background:#E2E8F0}
 .sr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.sr-num{position:absolute;left:6px;top:6px;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;line-height:1}
-.sr-item[data-cat="move"] .sr-num{background:var(--green)}
-.sr-item[data-cat="car"] .sr-num{background:var(--amber)}
+.sr-num{position:absolute;left:6px;top:6px;width:26px;height:26px;border-radius:8px;background:var(--nb,var(--blue));color:#fff;font-size:14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;line-height:1}
 .sr-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
 .sr-cat{font-size:11.5px;font-weight:800;color:#5B6B82}
 .sr-name{font-size:16.5px;font-weight:900;letter-spacing:-.02em;color:#0F172A;line-height:1.3}
@@ -272,7 +278,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.2vw,50px);line-height:1.15;font-weight
 .card-media{position:relative;aspect-ratio:16/9;background:#E2E8F0;overflow:hidden}
 .card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .card:hover .card-media img{transform:scale(1.03)}
-.num-badge{position:absolute;left:14px;top:14px;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1;background:var(--cat-grad,linear-gradient(160deg,#60A5FA,#2563EB));box-shadow:0 10px 20px -10px var(--cat,#2563EB);border:3px solid #fff;z-index:1}
+.num-badge{position:absolute;left:14px;top:14px;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1;background:var(--nb-grad,var(--cat-grad,linear-gradient(160deg,#60A5FA,#2563EB)));box-shadow:0 10px 20px -10px var(--nb,var(--cat,#2563EB));border:3px solid #fff;z-index:1}
 .card-inner{padding:16px 18px 0;display:flex;flex-direction:column;flex:1 1 auto}
 .pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
 .cat-pill,.target-pill,.num-pill{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:-.01em;line-height:1.35}
@@ -464,32 +470,32 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.2vw,50px);line-height:1.15;font-weight
       <p class="lede">번호를 누르면 신청 조건이 바로 열려요. 찾는 정보가 없으면 검색창에 번호나 키워드를 입력하세요.</p>
 
       <div class="quick-grid" id="quickGrid" role="group" aria-label="번호별 바로가기">
-        <button type="button" class="qbtn" data-detail="1" data-cat="edu">
+        <button type="button" class="qbtn" data-detail="1" data-num="1" data-cat="edu">
           <span class="qb-num" aria-hidden="true">1</span>
           <span class="qb-text"><span class="qb-name">초등 체험</span><span class="qb-sub">비상교육 온리원 · 10일</span></span>
           <span class="qb-thumb"><img src="./assets/card_01_edu_elem.jpg" alt="" width="1344" height="756"></span>
         </button>
-        <button type="button" class="qbtn" data-detail="2" data-cat="edu">
+        <button type="button" class="qbtn" data-detail="2" data-num="2" data-cat="edu">
           <span class="qb-num" aria-hidden="true">2</span>
           <span class="qb-text"><span class="qb-name">중·고등 과외</span><span class="qb-sub">아이비에듀 1:1 체험</span></span>
           <span class="qb-thumb"><img src="./assets/card_02_edu_tutor.jpg" alt="" width="1344" height="756"></span>
         </button>
-        <button type="button" class="qbtn" data-detail="3" data-cat="move">
+        <button type="button" class="qbtn" data-detail="3" data-num="3" data-cat="move">
           <span class="qb-num" aria-hidden="true">3</span>
           <span class="qb-text"><span class="qb-name">모두이사</span><span class="qb-sub">포장이사 무료방문견적</span></span>
           <span class="qb-thumb"><img src="./assets/card_03_moving.jpg" alt="" width="1344" height="756"></span>
         </button>
-        <button type="button" class="qbtn" data-detail="4" data-cat="move">
+        <button type="button" class="qbtn" data-detail="4" data-num="4" data-cat="move">
           <span class="qb-num" aria-hidden="true">4</span>
           <span class="qb-text"><span class="qb-name">무촌철거</span><span class="qb-sub">철거견적 전국비교 · 600만원</span></span>
           <span class="qb-thumb"><img src="./assets/card_04_demolition.jpg" alt="" width="1344" height="756"></span>
         </button>
-        <button type="button" class="qbtn" data-detail="5" data-cat="car">
+        <button type="button" class="qbtn" data-detail="5" data-num="5" data-cat="car">
           <span class="qb-num" aria-hidden="true">5</span>
           <span class="qb-text"><span class="qb-name">타이어 렌탈</span><span class="qb-sub">넥센타이어 · 월 21,000원</span></span>
           <span class="qb-thumb"><img src="./assets/card_05_tire.jpg" alt="" width="1344" height="756"></span>
         </button>
-        <button type="button" class="qbtn" data-detail="6" data-cat="move">
+        <button type="button" class="qbtn" data-detail="6" data-num="6" data-cat="move">
           <span class="qb-num" aria-hidden="true">6</span>
           <span class="qb-text"><span class="qb-name">이사방</span><span class="qb-sub">서경석의 이사방 · 무료 방문견적</span></span>
           <span class="qb-thumb"><img src="./assets/card_06_isabang.jpg" alt="" width="1344" height="756"></span>
@@ -1225,7 +1231,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.2vw,50px);line-height:1.15;font-weight
         '<span class="cta-sub">' + n + '번 공식 신청 페이지 열기 · 새 탭에서 열려요</span></a>';
     }
     detailInner.innerHTML =
-      '<div class="wrap detail-wrap" data-cat="' + m.cat + '">' +
+      '<div class="wrap detail-wrap" data-cat="' + m.cat + '" data-num="' + n + '">' +
         '<button type="button" class="back-btn" data-back><span aria-hidden="true">←</span> 목록으로 돌아가기</button>' +
         '<div class="detail-hero">' +
           '<div class="detail-media"><img src="' + m.img + '" alt="' + esc(m.alt) + '" width="1344" height="756"><span class="num-badge" aria-hidden="true">' + n + '</span></div>' +
@@ -1366,7 +1372,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.2vw,50px);line-height:1.15;font-weight
     } else {
       var items = hits.map(function(n){
         var m = META[String(n)], s = SEARCH[String(n)];
-        return '<button type="button" class="sr-item" data-detail="' + n + '" data-cat="' + m.cat + '">' +
+        return '<button type="button" class="sr-item" data-detail="' + n + '" data-num="' + n + '" data-cat="' + m.cat + '">' +
           '<span class="sr-thumb"><img src="' + m.img + '" alt="" width="1344" height="756"><span class="sr-num" aria-hidden="true">' + n + '</span></span>' +
           '<span class="sr-body"><span class="sr-cat">' + esc(m.catLabel) + '</span>' +
           '<strong class="sr-name">' + markHtml(m.name, tokens) + '</strong>' +
