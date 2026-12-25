@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8FAFC">
+<title>꿀정보 ClaimSnap — 3문항으로 30초 매칭</title>
+<meta name="description" content="놓친 정부지원금·생활혜택을 3문항으로 30초 만에 확인해 보는 꿀정보 ClaimSnap. 개인정보 입력 0건.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="./assets/logo_mark.png">
+<style>
+
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700 900;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#F5F8FC;
+  --card:#FFFFFF;
+  --card-2:#F8FAFC;
+  --ink:#0F172A;
+  --ink-2:#334155;
+  --muted:#5B6B82;
+  --blue:#2563EB;
+  --blue-ink:#1D4ED8;
+  --blue-soft:#EFF6FF;
+  --blue-line:#BFDBFE;
+  --green:#059669;
+  --green-ink:#047857;
+  --green-soft:#ECFDF5;
+  --green-line:#A7F3D0;
+  --amber:#D97706;
+  --amber-ink:#B45309;
+  --amber-soft:#FFFBEB;
+  --amber-line:#FDE68A;
+  --gold-ink:#7A5A00;
+  --gold-bright:#FFD45C;
+  --line:#E2E8F0;
+  --line-2:#CBD5E1;
+  --shadow-sm:0 4px 14px -8px rgba(15,23,42,.16);
+  --shadow:0 16px 36px -26px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.03);
+  --shadow-lg:0 30px 60px -30px rgba(37,99,235,.35),0 2px 4px rgba(15,23,42,.04);
+}
+/* ── 숫자 1~6 배지 전용 6색 (꿀정보 허브와 동일) ── */
+[data-num="1"]{--nb:#2563EB;--nb-grad:linear-gradient(160deg,#4C8DF6,#2563EB)}
+[data-num="2"]{--nb:#7C3AED;--nb-grad:linear-gradient(160deg,#9370F4,#7C3AED)}
+[data-num="3"]{--nb:#058A5E;--nb-grad:linear-gradient(160deg,#089066,#058A5E)}
+[data-num="4"]{--nb:#E11D48;--nb-grad:linear-gradient(160deg,#EC5A76,#E11D48)}
+[data-num="5"]{--nb:#D2450C;--nb-grad:linear-gradient(160deg,#E05E1A,#D2450C)}
+[data-num="6"]{--nb:#0A7E99;--nb-grad:linear-gradient(160deg,#0E8FAE,#0A7E99)}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:#F5F8FC;scroll-behavior:smooth;color-scheme:light}
+body{margin:0;min-height:100vh;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-size:16px;color:var(--ink);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#FFFFFF 0%,#F1F7FF 38%,#F8FAFC 72%,#FFFDF5 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(680px 400px at 6% -10%, rgba(37,99,235,.11), transparent 62%),
+  radial-gradient(620px 380px at 96% -4%, rgba(245,197,66,.16), transparent 62%),
+  radial-gradient(760px 520px at 50% 112%, rgba(5,150,105,.07), transparent 60%)}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:clamp(14px,4.2vw,24px);padding-right:clamp(14px,4.2vw,24px)}
+
+
+/* ══ 꿀정보 본사이트 공통: 최상단 고정 고지 바 + 정식 헤더 ══ */
+.disclosure{position:sticky;top:0;z-index:80;background:rgba(255,248,225,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #FCD34D;box-shadow:0 2px 12px -8px rgba(180,83,9,.35)}
+.disclosure-in{max-width:1180px;margin:0 auto;padding:9px 14px;text-align:center;font-size:12.5px;line-height:1.45;color:#57440F;font-weight:600;letter-spacing:-.01em}
+.disclosure .tag{display:inline-block;background:#FDE68A;color:#78350F;border:1px solid #F59E0B;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1.5px;letter-spacing:.01em;white-space:nowrap}
+.disclosure p{margin:0;display:inline}
+@media (min-width:720px){.disclosure-in{font-size:13.5px;padding:10px 20px}}
+
+.site-header{position:sticky;top:var(--banner-h,40px);z-index:70;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 8px 22px -18px rgba(15,23,42,.4)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;min-width:0;flex:0 0 auto}
+.logo-mark{width:38px;height:38px;border-radius:12px;display:block;flex:0 0 auto;box-shadow:0 8px 16px -8px rgba(15,23,42,.28)}
+.wordmark{font-family:'Pretendard',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.04em;color:#0F172A;line-height:1;white-space:nowrap}
+.logo-div{width:1px;height:18px;background:var(--line-2);flex:0 0 auto}
+.cs-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#0F172A,#1E293B);color:var(--gold-bright);font-weight:800;font-size:12px;letter-spacing:.01em;padding:5px 10px;border-radius:999px;line-height:1;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(15,23,42,.5)}
+.cs-badge svg{width:11px;height:11px;flex:0 0 auto}
+.home-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line-2);background:#fff;color:#1E293B;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;box-shadow:var(--shadow-sm);transition:border-color .15s,background .15s,color .15s}
+.home-btn:hover{border-color:var(--blue);color:var(--blue-ink);background:var(--blue-soft)}
+@media (max-width:820px){
+  .header-in{height:54px;gap:8px}
+  .logo{gap:7px}
+  .logo-mark{width:32px;height:32px;border-radius:10px}
+  .wordmark{font-size:19px}
+  .logo-div{height:16px}
+  .cs-badge{font-size:11px;padding:4px 8px;gap:4px}
+  .cs-badge svg{width:10px;height:10px}
+  .home-btn{height:38px;padding:0 11px;font-size:12.5px;gap:2px}
+}
+@media (max-width:339px){.cs-badge{display:none}}
+
+/* ── 히어로 ── */
+.hero{padding:12px 0 22px}
+@media (min-width:900px){.hero{padding:44px 0 54px}}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid var(--blue-line);color:var(--blue-ink);font-weight:800;font-size:12px;letter-spacing:-.01em;padding:4px 10px;border-radius:999px;box-shadow:var(--shadow-sm);margin:0 0 8px}
+@media (min-width:900px){.eyebrow{font-size:13.5px;padding:6px 13px;margin-bottom:14px}}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#D97706);flex:0 0 auto}
+.hero h1{margin:0;font-weight:900;font-size:clamp(24px,6.6vw,27px);line-height:1.22;letter-spacing:-.035em;color:#0F172A}
+.hero h1 .line{display:block}
+.hero h1 .hl{display:inline-block;background:linear-gradient(transparent 60%, #FFE07A 60%, #FFE07A 94%, transparent 94%);padding:0 2px;border-radius:4px}
+@media (min-width:900px){.hero h1{font-size:47px;line-height:1.16;letter-spacing:-.04em}}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px}
+@media (min-width:900px){.trust{margin-top:20px;gap:8px 12px}}
+.trust-badge{display:inline-flex;align-items:center;gap:5px;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green-ink);font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:999px;line-height:1.1;white-space:nowrap}
+.trust-badge svg{width:13px;height:13px;flex:0 0 auto}
+.trust-sub{font-size:12px;font-weight:600;color:#475569;letter-spacing:-.01em}
+@media (min-width:900px){.trust-badge{font-size:14px;padding:7px 12px}.trust-sub{font-size:14px}}
+
+.hero-flow{display:none;margin:26px 0 0;padding:0;list-style:none;gap:10px}
+@media (min-width:900px){.hero-flow{display:grid}}
+.hero-flow li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.hero-flow .fl{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;flex:0 0 auto}
+.hero-flow .fl.a{background:linear-gradient(150deg,#4C8DF6,#2563EB)}
+.hero-flow .fl.b{background:linear-gradient(150deg,#10B981,#058A5E)}
+.hero-flow .fl.c{background:linear-gradient(150deg,#F59E0B,#D97706)}
+.hero-flow b{display:block;font-size:15px;letter-spacing:-.02em;color:#0F172A}
+.hero-flow span{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+
+/* ── 진단 카드 ── */
+.diag-card{background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:12px 12px 12px;box-shadow:var(--shadow-lg)}
+@media (min-width:900px){.diag-card{padding:24px 24px 22px;border-radius:24px}}
+.step{padding:0 0 10px}
+.step + .step{border-top:1px dashed var(--line);padding-top:10px}
+@media (min-width:900px){.step{padding-bottom:14px}.step + .step{padding-top:14px}}
+.step-head{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.step-no{width:21px;height:21px;border-radius:7px;background:var(--blue-soft);color:var(--blue-ink);border:1px solid var(--blue-line);font-weight:900;font-size:12px;display:grid;place-items:center;flex:0 0 auto;line-height:1}
+.step-q{font-weight:800;font-size:15px;letter-spacing:-.02em;color:#0F172A}
+.step-opt{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:2px}
+.step-ok{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--green-ink);display:none;white-space:nowrap}
+.step.done .step-ok{display:inline}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (min-width:900px){.opts{gap:8px}}
+.opt{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:6px 8px;border:1.5px solid var(--line);background:var(--card-2);border-radius:12px;font-weight:700;font-size:13px;letter-spacing:-.02em;color:#334155;cursor:pointer;text-align:center;line-height:1.25;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;white-space:nowrap}
+@media (min-width:900px){.opt{min-height:46px;font-size:15px;border-radius:13px}}
+.opt:hover{border-color:var(--blue-line);background:var(--blue-soft);color:var(--blue-ink)}
+.opt[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.opt[aria-pressed="true"]::after{content:"✓";font-weight:900;font-size:12px;line-height:1}
+.step.missing .step-q{color:#B91C1C}
+.step.missing .opts .opt{border-color:#FCA5A5;background:#FEF2F2}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.step.shake{animation:shake .32s ease}
+.go-btn{margin-top:4px;width:100%;min-height:52px;border:0;border-radius:14px;background:linear-gradient(135deg,#3B82F6 0%,#2563EB 45%,#1D4ED8 100%);color:#fff;font-weight:800;font-size:16.5px;letter-spacing:-.02em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 16px 28px -14px rgba(37,99,235,.7),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .12s,filter .15s}
+.go-btn:hover{filter:brightness(1.06)}
+.go-btn:active{transform:translateY(1px)}
+.go-btn .arr{font-size:18px;line-height:1}
+@media (min-width:900px){.go-btn{min-height:56px;font-size:18px;border-radius:16px}}
+.go-hint{margin:7px 0 0;text-align:center;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:-.01em}
+.go-hint.warn{color:#B91C1C}
+
+/* ── 결과 화면 ── */
+.res-top{background:linear-gradient(180deg,#EFF6FF 0%,#F8FAFC 100%);border-bottom:1px solid var(--line);padding:18px 0 16px}
+@media (min-width:900px){.res-top{padding:30px 0 24px}}
+.res-eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green-ink);font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.res-h1{margin:8px 0 0;font-weight:900;font-size:23px;line-height:1.25;letter-spacing:-.035em;color:#0F172A}
+.res-h1 em{font-style:normal;color:var(--blue-ink)}
+@media (min-width:900px){.res-h1{font-size:36px}}
+.res-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sum-chip{display:inline-flex;align-items:center;gap:5px;background:#FFFFFF;border:1px solid var(--blue-line);border-radius:999px;padding:4px 10px 4px 5px;font-size:12px;font-weight:800;color:#0F172A;white-space:nowrap}
+.sum-chip .sl{background:var(--blue-soft);color:var(--blue-ink);font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px}
+.res-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tool-btn{display:inline-flex;align-items:center;gap:5px;background:#FFFFFF;border:1.5px solid var(--line-2);color:#334155;font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:999px;cursor:pointer}
+.tool-btn:hover{border-color:var(--blue);color:var(--blue-ink);background:var(--blue-soft)}
+
+.res-sec{padding:18px 0 6px}
+@media (min-width:900px){.res-sec{padding:30px 0 10px}}
+.res-sec + .res-sec{border-top:1px solid var(--line)}
+.sec-h{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.sec-letter{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;flex:0 0 auto;box-shadow:var(--shadow-sm)}
+.sec-letter.a{background:linear-gradient(150deg,#4C8DF6,#2563EB)}
+.sec-letter.b{background:linear-gradient(150deg,#10B981,#058A5E)}
+.sec-letter.c{background:linear-gradient(150deg,#F59E0B,#D97706)}
+@media (min-width:900px){.sec-letter{width:40px;height:40px;border-radius:12px;font-size:19px}}
+.sec-h h2{margin:0;font-weight:900;font-size:18px;letter-spacing:-.03em;line-height:1.3;color:#0F172A}
+@media (min-width:900px){.sec-h h2{font-size:23px}}
+.sec-h p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45;font-weight:500}
+@media (min-width:900px){.sec-h p{font-size:14px}}
+
+.off-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){.off-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}}
+.off-card{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+.off-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.off-ico{width:34px;height:34px;border-radius:10px;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-ink);display:grid;place-items:center;flex:0 0 auto}
+.off-ico svg{width:18px;height:18px}
+.off-tag{font-size:11px;font-weight:800;color:var(--blue-ink);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.off-card h3{margin:0;font-weight:800;font-size:16px;letter-spacing:-.025em;line-height:1.3;color:#0F172A}
+.off-card p{margin:5px 0 12px;font-size:13px;color:#475569;line-height:1.5}
+.off-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;border-radius:11px;background:var(--blue-soft);border:1.5px solid var(--blue-line);color:var(--blue-ink);font-weight:800;font-size:13.5px;text-decoration:none;letter-spacing:-.01em}
+.off-cta:hover{background:#DBEAFE;border-color:var(--blue)}
+.off-note{margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
+
+.camp-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:820px){.camp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.camp{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.camp-media{position:relative;aspect-ratio:16/7;background:#E2E8F0;overflow:hidden}
+@media (min-width:820px){.camp-media{aspect-ratio:16/6}}
+.camp-media img{width:100%;height:100%;object-fit:cover;display:block}
+.num-badge{position:absolute;left:10px;top:10px;width:32px;height:32px;border-radius:10px;background:var(--nb-grad);color:#fff;font-weight:900;font-size:16px;display:grid;place-items:center;box-shadow:0 8px 16px -8px rgba(15,23,42,.5);line-height:1}
+.camp-body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.camp-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.ctag{font-size:11px;font-weight:800;color:#475569;background:#F1F5F9;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ctag.ad{background:#FFFBEB;border-color:var(--amber-line);color:var(--amber-ink)}
+.camp h3{margin:0 0 7px;font-weight:900;font-size:17.5px;letter-spacing:-.03em;line-height:1.3;color:#0F172A}
+.camp-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.camp-list li{position:relative;padding-left:17px;font-size:13px;line-height:1.5;color:#334155;font-weight:600}
+.camp-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-weight:900;font-size:12.5px}
+.camp-reg{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.reg{font-size:11px;font-weight:800;background:var(--blue-soft);color:var(--blue-ink);border:1px solid var(--blue-line);border-radius:999px;padding:2px 7px;line-height:1.25}
+.camp-warn{margin:8px 0 0;font-size:11.5px;color:#64748B;line-height:1.5;font-weight:500}
+.camp-cta{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;border-radius:12px;background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;letter-spacing:-.01em;box-shadow:0 12px 22px -14px rgba(37,99,235,.75)}
+.camp-cta:hover{filter:brightness(1.06)}
+.camp-note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.55;font-weight:600}
+
+.cc-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:820px){.cc-grid{grid-template-columns:1.05fr .95fr;gap:14px}}
+.cc-card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+.cc-card h3{margin:0 0 9px;font-size:15.5px;font-weight:900;letter-spacing:-.025em;color:#0F172A;display:flex;align-items:center;gap:6px}
+.cc-card h3 .ci{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;color:#fff;flex:0 0 auto}
+.cc-card.ck h3 .ci{background:linear-gradient(150deg,#10B981,#058A5E)}
+.cc-card.qs h3 .ci{background:linear-gradient(150deg,#F59E0B,#D97706)}
+.ck-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ck-list li{position:relative;padding-left:24px;font-size:13px;line-height:1.5;color:#334155;font-weight:600}
+.ck-list li::before{content:"";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--green-line);background:var(--green-soft)}
+.ck-list li::after{content:"✓";position:absolute;left:3px;top:-1px;font-size:11px;font-weight:900;color:var(--green-ink)}
+.qs-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:q}
+.qs-list li{position:relative;padding-left:26px;font-size:13px;line-height:1.5;color:#334155;font-weight:600;counter-increment:q}
+.qs-list li::before{content:counter(q);position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber-ink);font-size:11px;font-weight:900;display:grid;place-items:center;line-height:1}
+.res-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.act-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:800;font-size:13.5px;letter-spacing:-.01em;cursor:pointer;border:1.5px solid var(--line-2);background:#FFFFFF;color:#334155}
+.act-btn:hover{border-color:var(--blue);color:var(--blue-ink);background:var(--blue-soft)}
+.act-btn.primary{border-color:transparent;background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;box-shadow:0 12px 22px -14px rgba(37,99,235,.75)}
+.act-btn.primary:hover{color:#fff;filter:brightness(1.06)}
+
+
+/* ── B 카드 버튼: 제휴 바로가기 + 상세 보기 ── */
+.camp-actions{display:flex;align-items:stretch;gap:8px;margin-top:12px}
+.camp-actions .camp-cta{flex:1 1 auto;min-width:0;margin-top:0;padding:0 8px;white-space:nowrap}
+.camp-more{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:0 13px;border-radius:12px;border:1.5px solid var(--blue-line);background:#fff;color:var(--blue-ink);font-weight:800;font-size:13.5px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}
+.camp-more:hover{border-color:var(--blue);background:var(--blue-soft)}
+@media (max-width:339px){.camp-actions{flex-direction:column}.camp-more{min-height:42px}}
+
+
+/* ══ 꿀정보 본사이트 공통: 정식 푸터 ══ */
+.foot{margin-top:36px;border-top:1px solid var(--line);padding:28px 0 30px;background:rgba(255,255,255,.82)}
+.foot-grid{display:grid;grid-template-columns:1.2fr .8fr 1.4fr;gap:24px}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr;gap:18px}}
+.foot-brand{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.foot-brand .logo-mark{width:34px;height:34px;border-radius:11px}
+.foot-brand .wordmark{font-size:21px}
+.foot-desc{margin:0;font-size:13.5px;color:#475569;line-height:1.6;font-weight:500;max-width:380px}
+.foot-col h4{margin:0 0 8px;font-size:14px;font-weight:900;color:#0F172A;letter-spacing:-.01em}
+.foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.foot-col li{font-size:13px;color:#475569;line-height:1.55;font-weight:500}
+.foot-col li b{color:#334155;font-weight:800}
+.foot-nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.foot-link{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;font-family:inherit;font-size:13.5px;font-weight:700;color:#334155;padding:4px 0;cursor:pointer;text-decoration:none}
+.foot-link:hover{color:var(--blue-ink);text-decoration:underline}
+.foot-bottom{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.foot-disc{margin:0;font-size:13.5px;color:#475569;font-weight:600;max-width:680px;line-height:1.55}
+.foot-meta{margin:0;font-size:12px;color:var(--muted)}
+.disc-tag{display:inline-block;background:#FDE68A;color:#78350F;border:1px solid #F59E0B;font-weight:800;font-size:11px;padding:1px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.foot-bottom .home-btn{margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- ══════════ 상단 고정: 고지 + 헤더 (꿀정보 공통) ══════════ -->
+<div class="disclosure" id="disclosure" role="note" aria-label="경제적 이해관계 표기">
+  <div class="disclosure-in"><span class="tag">광고·제휴</span><p>이 페이지는 애드팟 제휴마케팅 활동의 일환으로, 신청 승인 시 일정 수수료를 제공받습니다.</p></div>
+</div>
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html" aria-label="꿀정보 홈으로">
+      <img class="logo-mark" src="./assets/logo_mark.png" alt="" width="512" height="512">
+      <span class="wordmark">꿀정보</span>
+      <span class="logo-div" aria-hidden="true"></span>
+      <span class="cs-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l2.6 6.2 6.7.5-5.1 4.3 1.6 6.5L12 15.6 6.2 19.3l1.6-6.5L2.7 8.5l6.7-.5z"/></svg>ClaimSnap</span>
+    </a>
+    <a class="home-btn" href="./index.html"><span aria-hidden="true">←</span> 꿀정보 홈으로</a>
+  </div>
+</header>
+
+<!-- ══════════ 첫 화면: 3문항 진단 ══════════ -->
+<main id="quizView">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>지원금·환급·생활혜택 1분 찾기</p>
+        <h1>
+          <span class="line">놓친 정부지원금·생활혜택,</span>
+          <span class="line">3문항으로 <span class="hl">30초 매칭</span></span>
+        </h1>
+        <div class="trust">
+          <span class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.5v5.2c0 4.6-3 8.3-7 10.3-4-2-7-5.7-7-10.3V5.5z"/><path d="M8.6 12l2.3 2.3 4.4-4.6"/></svg>개인정보 입력 0건</span>
+          <span class="trust-sub">주민번호·로그인 없이 바로 확인</span>
+        </div>
+
+        <ul class="hero-flow" aria-label="진단 결과 구성">
+          <li><span class="fl a" aria-hidden="true">A</span><div><b>확인해 볼 공식 정부지원금·환급</b><span>보조금24 · 소상공인24 · 홈택스 · 국민건강보험공단 공식 경로로 연결</span></div></li>
+          <li><span class="fl b" aria-hidden="true">B</span><div><b>함께 챙기는 생활혜택·체험</b><span>꿀정보에 준비된 1~6번 제휴 캠페인 중 조건에 맞는 것만 매칭</span></div></li>
+          <li><span class="fl c" aria-hidden="true">C</span><div><b>무료 체크리스트 · 상담 질문 3개</b><span>신청 전에 확인할 것과 상담 때 물어볼 질문까지 한 번에</span></div></li>
+        </ul>
+      </div>
+
+      <section class="diag-card" aria-labelledby="diagTitle">
+        <h2 id="diagTitle" class="sr-only">30초 진단 3문항</h2>
+
+        <div class="step" data-step="job">
+          <div class="step-head"><span class="step-no" aria-hidden="true">1</span><span class="step-q">누구신가요?</span><span class="step-opt">택 1</span><span class="step-ok">✓ 선택됨</span></div>
+          <div class="opts" role="group" aria-label="1. 누구신가요?">
+            <button type="button" class="opt" data-step="job" data-value="worker" aria-pressed="false">직장인</button>
+            <button type="button" class="opt" data-step="job" data-value="biz" aria-pressed="false">자영업·소상공인</button>
+            <button type="button" class="opt" data-step="job" data-value="parent" aria-pressed="false">육아·학부모</button>
+            <button type="button" class="opt" data-step="job" data-value="move" aria-pressed="false">이사·집 정리</button>
+          </div>
+        </div>
+
+        <div class="step" data-step="interest">
+          <div class="step-head"><span class="step-no" aria-hidden="true">2</span><span class="step-q">지금 관심사는?</span><span class="step-opt">택 1</span><span class="step-ok">✓ 선택됨</span></div>
+          <div class="opts" role="group" aria-label="2. 지금 관심사는?">
+            <button type="button" class="opt" data-step="interest" data-value="money" aria-pressed="false">정부지원금·환급금</button>
+            <button type="button" class="opt" data-step="interest" data-value="edu" aria-pressed="false">교육·자녀 학습</button>
+            <button type="button" class="opt" data-step="interest" data-value="mov" aria-pressed="false">이사·철거 비용</button>
+            <button type="button" class="opt" data-step="interest" data-value="life" aria-pressed="false">타이어·생활렌탈</button>
+          </div>
+        </div>
+
+        <div class="step" data-step="region">
+          <div class="step-head"><span class="step-no" aria-hidden="true">3</span><span class="step-q">지역/규모</span><span class="step-opt">수도권 = 서울·경기·인천</span><span class="step-ok">✓ 선택됨</span></div>
+          <div class="opts" role="group" aria-label="3. 지역/규모">
+            <button type="button" class="opt" data-step="region" data-value="metro" aria-pressed="false">수도권</button>
+            <button type="button" class="opt" data-step="region" data-value="other" aria-pressed="false">그 외 지역</button>
+          </div>
+        </div>
+
+        <button id="goResult" class="go-btn" type="button">내 맞춤 혜택 바로 보기 <span class="arr" aria-hidden="true">→</span></button>
+        <p class="go-hint" id="goHint" aria-live="polite">3문항을 고르면 바로 매칭돼요 · 선택 내용은 저장되지 않아요</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════ 매칭 결과 화면 ══════════ -->
+<main id="resultView" hidden tabindex="-1" aria-live="polite">
+  <section class="res-top">
+    <div class="wrap">
+      <span class="res-eyebrow">✓ 3문항 매칭 완료</span>
+      <h1 class="res-h1">지금 조건에 맞는 혜택을 <em>3가지</em>로 정리했어요</h1>
+      <div class="res-summary" id="resSummary"></div>
+      <div class="res-tools">
+        <button type="button" class="tool-btn" id="editAnswers">← 답변 바꾸기</button>
+        <button type="button" class="tool-btn" id="restartTop">처음부터 다시 진단</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- A. 공식 정부지원금·환급 -->
+  <section class="res-sec" id="secA" aria-labelledby="secATitle">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="sec-letter a" aria-hidden="true">A</span>
+        <div>
+          <h2 id="secATitle">확인해 볼 공식 정부지원금·환급</h2>
+          <p id="secASub">공식 기관 사이트에서 내 조건으로 자격을 직접 확인해 보세요. 자격·금액은 공식 기관 안내가 기준이에요.</p>
+        </div>
+      </div>
+      <div class="off-grid" id="officialList"></div>
+      <p class="off-note">※ 금액을 단정해 안내하지 않아요. 신청 자격과 지원 내용은 각 공식 페이지에서 최종 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- B. 생활혜택·체험 (꿀정보 1~6번 제휴 캠페인) -->
+  <section class="res-sec" id="secB" aria-labelledby="secBTitle">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="sec-letter b" aria-hidden="true">B</span>
+        <div>
+          <h2 id="secBTitle">함께 챙기는 생활혜택·체험</h2>
+          <p id="secBSub">꿀정보에 준비된 제휴 캠페인(1~6번) 중 지금 답변과 가까운 순서로 골랐어요. 각 카드는 광고·제휴 링크를 포함해요.</p>
+        </div>
+      </div>
+      <div class="camp-grid" id="campList"></div>
+      <p class="camp-note">※ 각 캠페인의 대상·지역·조건은 신청 페이지 안내가 기준이며, 조건에 맞지 않으면 승인이 거절될 수 있어요. 모든 캠페인은 애드팟 사전검수 절차를 거쳐 진행돼요.</p>
+    </div>
+  </section>
+
+  <!-- C. 체크리스트·질문 -->
+  <section class="res-sec" id="secC" aria-labelledby="secCTitle">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="sec-letter c" aria-hidden="true">C</span>
+        <div>
+          <h2 id="secCTitle">무료 체크리스트 · 상담 질문 3개</h2>
+          <p>신청 전에 확인할 것과, 상담 전화가 왔을 때 물어볼 질문을 미리 챙겨 두세요.</p>
+        </div>
+      </div>
+      <div class="cc-grid">
+        <div class="cc-card ck">
+          <h3><span class="ci" aria-hidden="true">✓</span>신청 전 체크리스트</h3>
+          <ul class="ck-list" id="checkList"></ul>
+        </div>
+        <div class="cc-card qs">
+          <h3><span class="ci" aria-hidden="true">?</span>상담 전화 올 때 물어볼 질문 3개</h3>
+          <ol class="qs-list" id="questionList"></ol>
+        </div>
+      </div>
+      <div class="res-actions">
+        <button type="button" class="act-btn primary" id="restart">처음부터 다시 진단</button>
+        <button type="button" class="act-btn" id="copyQs">질문 3개 복사</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════ 푸터 (꿀정보 공통) ══════════ -->
+<footer class="foot" id="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">
+        <img class="logo-mark" src="./assets/logo_mark.png" alt="" width="512" height="512">
+        <span class="wordmark">꿀정보</span>
+        <span class="logo-div" aria-hidden="true"></span>
+        <span class="cs-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l2.6 6.2 6.7.5-5.1 4.3 1.6 6.5L12 15.6 6.2 19.3l1.6-6.5L2.7 8.5l6.7-.5z"/></svg>ClaimSnap</span>
+      </div>
+      <p class="foot-desc">3문항으로 놓친 정부지원금·환급의 공식 확인 경로와 꿀정보의 생활혜택 캠페인을 함께 매칭해 주는 꿀정보의 무료 진단이에요. 개인정보를 입력받지 않으며, 선택한 답변은 서버로 보내지 않아요.</p>
+    </div>
+    <div class="foot-col">
+      <h4>바로가기</h4>
+      <div class="foot-nav">
+        <a class="home-btn" href="./index.html"><span aria-hidden="true">←</span> 꿀정보 홈으로</a>
+        <a class="foot-link" href="./index.html">번호별 정보 1~6번 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>이용 유의사항</h4>
+      <ul>
+        <li><b>꿀정보 · 애드팟 사전검수 준비 중</b> — 제휴 링크가 포함될 수 있으며, 정부지원금 최종 자격·금액은 각 공식 기관에서 확인됩니다.</li>
+        <li>이 페이지는 애드팟 제휴마케팅 활동의 일환으로, 신청 승인 시 일정 수수료를 제공받습니다.</li>
+        <li>이 페이지는 정부·공공기관과 제휴 관계가 없으며, 공식 안내로 이동하는 링크만 정리해 제공합니다.</li>
+        <li>각 제휴 캠페인의 대상·지역·조건은 공식 신청 페이지 안내가 기준입니다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p class="foot-disc"><span class="disc-tag">광고·제휴</span>제휴 캠페인 카드를 누르면 외부 신청 페이지가 새 탭에서 열립니다. 신청·상담은 해당 캠페인 페이지에서 진행돼요.</p>
+    <p class="foot-meta">꿀정보 ClaimSnap · 3문항 30초 매칭 · 개인정보 입력 0건</p>
+  </div>
+</footer>
+
+<script>
+
+(function(){
+  'use strict';
+
+  /* ── 상단 고정 높이 동기화 (본사이트 공통) ── */
+  var disc = document.getElementById('disclosure');
+  var hdr = document.getElementById('siteHeader');
+  function syncTop(){
+    var d = disc ? disc.offsetHeight : 0;
+    var h = hdr ? hdr.offsetHeight : 0;
+    document.documentElement.style.setProperty('--banner-h', d + 'px');
+    document.documentElement.style.setProperty('--header-h', h + 'px');
+    document.documentElement.style.setProperty('--top-h', (d + h) + 'px');
+  }
+  syncTop();
+  window.addEventListener('resize', syncTop);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(syncTop); }
+
+  var STATE = { job: null, interest: null, region: null };
+  var LABEL = {
+    job: { worker:'직장인', biz:'자영업·소상공인', parent:'육아·학부모', move:'이사·집 정리' },
+    interest: { money:'정부지원금·환급금', edu:'교육·자녀 학습', mov:'이사·철거 비용', life:'타이어·생활렌탈' },
+    region: { metro:'수도권', other:'그 외 지역' }
+  };
+  var STEP_NAME = { job:'누구신가요?', interest:'지금 관심사는?', region:'지역/규모' };
+  var STEP_ORDER = ['job','interest','region'];
+
+  /* ── A. 공식 기관 경로 (금액 표기 없음 · 자격은 공식 페이지 기준) ── */
+  var OFFICIALS = {
+    subsidy24: { name:'보조금24 (정부24)', tag:'맞춤형 혜택 조회', icon:'gift',
+      desc:'내 조건에 맞는 중앙부처·지자체 지원금과 서비스를 한곳에서 조회해 볼 수 있어요.',
+      href:'https://www.gov.kr/portal/rcvfvrSvc/main', cta:'보조금24에서 조회하기' },
+    hometax: { name:'국세청 홈택스', tag:'환급·신고 조회', icon:'doc',
+      desc:'연말정산·종합소득세 신고 내역과 환급금 지급 상태를 확인해 볼 수 있어요.',
+      href:'https://www.hometax.go.kr', cta:'홈택스에서 확인하기' },
+    nhis: { name:'국민건강보험공단', tag:'건강검진·보험료', icon:'heart',
+      desc:'건강검진 대상 여부와 보험료·환급 관련 안내를 확인해 볼 수 있어요.',
+      href:'https://www.nhis.or.kr', cta:'공단 사이트에서 확인하기' },
+    sbiz24: { name:'소상공인24', tag:'소상공인 지원', icon:'shop',
+      desc:'소상공인 대상 지원사업과 정책자금 공고를 확인해 볼 수 있어요.',
+      href:'https://www.sbiz24.kr', cta:'소상공인24에서 확인하기' },
+    nhrp: { name:'희망리턴패키지', tag:'폐업·재기 지원', icon:'loop',
+      desc:'소상공인시장진흥공단의 폐업(예정) 사업 정리·재기 지원 공고를 확인해 볼 수 있어요.',
+      href:'https://www.sbiz.or.kr/nhrp/main.do', cta:'희망리턴패키지 안내 보기' },
+    bokjiro: { name:'복지로', tag:'복지·교육급여', icon:'house',
+      desc:'교육급여·가족 돌봄 등 복지 서비스와 지자체 지원 제도를 조회해 볼 수 있어요.',
+      href:'https://www.bokjiro.go.kr', cta:'복지로에서 조회하기' }
+  };
+
+  /* ── B. 꿀정보 1~6번 제휴 캠페인 (법률사무소 레이 제외) ── */
+  var CAMPAIGNS = {
+    1: { num:1, name:'비상교육 온리원 초등 체험', cat:'교육·학습', target:'초1~초6 학부모', img:'card_01_edu_elem.jpg', href:'https://ridnwqhy.adpt.kr',
+         points:[
+           '체험기간 10일 — 전 학년 · 전 과목 학습 체험',
+           '스마트 학습기기 체험 · 대여',
+           '초등 교재는 비상! 디지털 학습콘텐츠 체험'
+         ],
+         warn:'※ 스마트 학습기기는 체험·대여 방식으로 제공돼요. 초등 1~6학년 자녀를 둔 학부모 대상.' },
+    2: { num:2, name:'아이비에듀 1:1 수업 체험', cat:'교육·학습', target:'중1~고2 학생', img:'card_02_edu_tutor.jpg', href:'https://rodnwqsd.adpt.kr',
+         points:[
+           '대상은 중1~고2 학생 본인 — 학부모·고3·재수생은 신청 불가',
+           '국어 · 영어 · 수학 · 과학 1:1 비대면 과외, 1회 수업 체험'
+         ],
+         regions:['서울','경기','인천','부산','울산','양산','김해'] },
+    3: { num:3, name:'모두이사 포장이사 방문견적', cat:'이사·철거', target:'20세 이상 · 전국', img:'card_03_moving.jpg', href:'https://gudnwqsb.adpt.kr',
+         points:[
+           '무료방문견적 — 실시간 견적이 아닙니다. 무료방문견적입니다.',
+           '포장이사 견적 상담 신청 · 전국',
+           '원룸 · 용달 이사는 진행 불가',
+           '이사일자는 접수일 기준 60일 이내 · 이사일 미정 불가'
+         ],
+         warn:'※ 이사 견적은 무료방문견적 기준이며, 조건에 맞지 않으면 승인이 거절될 수 있어요.' },
+    4: { num:4, name:'무촌철거 철거견적 전국비교', cat:'이사·철거', target:'20세 이상 · 상가·폐업 철거', img:'card_04_demolition.jpg', href:'https://gednwqsm.adpt.kr',
+         points:[
+           '정부 공식 폐업철거 지원금 600만원',
+           '상가철거 · 폐업철거 · 원상복구 철거견적',
+           '지역 — 제주도 가능 · 울릉도 등 일부 섬·오지·산간 지역 불가'
+         ],
+         warn:'※ 정부 공식 폐업철거 지원금 600만원 기준 · 철거 불가 지역과 조건은 공식 페이지에서 확인해 주세요.' },
+    5: { num:5, name:'넥센타이어 렌탈', cat:'자동차', target:'30세~65세', img:'card_05_tire.jpg', href:'https://padnwqsh.adpt.kr',
+         points:[
+           '월 렌탈료 21,000원',
+           '제휴카드 사용시 18,000원 할인',
+           '제휴카드 사용시 월 3,000원',
+           '렌탈 불가 차량: 1톤 · 봉고 · 포터 · 트럭 · 21인치 이상 타이어 · 콜로라도 · 벤',
+           '차량 명의자와 계약자가 달라도 계약 가능'
+         ],
+         warn:'※ 30세~65세 대상 · 렌탈 불가 차량에 해당하지 않는지 확인해 주세요.' },
+    6: { num:6, name:'서경석의 이사방', cat:'이사·철거', target:'20세 이상 · 전국', img:'card_06_isabang.jpg', href:'https://xadnwqsl.adpt.kr',
+         points:[
+           '무료 방문견적 신청 — 지역별 우수지점 2곳만 비교',
+           '이사 당일 추가요금 없음 정책',
+           '파손·분실 분쟁 시 이사 완료 후 7일 이내 합의',
+           '원룸 · 용달 불가 · 이사일은 접수일 기준 60일 이내'
+         ],
+         warn:'※ 서비스 불가 지역과 이사일 미정 신청은 승인되지 않을 수 있어요.' }
+  };
+
+  var QS = {
+    1: ['체험기간 10일은 정확히 언제부터 시작되나요?','스마트 학습기기 대여는 어떤 방식으로 진행되나요?','체험 후 기기 반납·회수 절차는 어떻게 되나요?'],
+    2: ['1:1 비대면 과외 수업은 어떤 방식으로 진행되나요?','체험 1회 수업은 몇 분 동안 진행되나요?','담당 선생님은 어떻게 배정되나요?'],
+    3: ['방문견적 예약 후 언제쯤 방문해 주시나요?','포장이사에 포함되는 작업 범위는 어디까지인가요?','견적 후 이사 날짜 변경이 가능한가요?'],
+    4: ['정부 공식 폐업철거 지원금 600만원은 어떤 조건에서 받을 수 있나요?','현장 방문 없이 사진만으로 견적이 가능한가요?','철거 후 폐기물 처리까지 포함인가요?'],
+    5: ['월 렌탈료 21,000원에 어떤 항목이 포함되나요?','제휴카드 사용시 18,000원 할인은 어떻게 적용되나요?','렌탈 기간은 얼마나 되고 중도 해지가 가능한가요?'],
+    6: ['지역별 우수지점 2곳은 어떤 기준으로 비교해 주나요?','이사 당일 추가요금 없음 정책은 어떤 경우에 적용되나요?','파손·분실 분쟁 시 7일 이내 합의 절차는 어떻게 진행되나요?']
+  };
+  var CK = {
+    1: ['자녀가 초등 1~6학년인지 확인했어요','스마트 학습기기는 체험·대여 방식으로 제공된다는 점을 확인했어요','체험기간 10일 동안 학습할 시간을 정해 두었어요'],
+    2: ['학생 본인이 중1~고2인지 확인했어요 (학부모·고3·재수생은 신청 불가)','가능 지역 7곳(서울·경기·인천·부산·울산·양산·김해)에 해당하는지 확인했어요','체험받고 싶은 과목(국어·영어·수학·과학)을 하나 정했어요'],
+    3: ['이사 날짜가 정해져 있어요 (접수일 기준 60일 이내)','원룸·용달 이사가 아니에요','방문견적 받을 주소와 시간을 정해 두었어요'],
+    4: ['철거할 공간이 상가·폐업·원상복구 중 어디에 해당하는지 정리했어요','울릉도 등 일부 섬·오지·산간 지역이 아닌지 확인했어요','철거 일정과 현장 사진을 준비해 두었어요'],
+    5: ['내 차량이 렌탈 불가 차량 7종에 해당하지 않는지 확인했어요','타이어가 21인치 이상이 아닌지 확인했어요','차량 명의자와 계약자가 달라도 계약 가능한지 확인했어요'],
+    6: ['이사 날짜가 접수일 기준 60일 이내로 정해져 있어요','원룸·용달 이사가 아니에요','서비스 불가 지역이 아닌지 확인했어요']
+  };
+  var CK_BASE = [
+    '공식 페이지에서 신청 기간·대상 조건을 확인했어요',
+    '준비물(신분증·해당 서류)을 미리 확인해 두었어요',
+    '비슷한 지원을 이미 받고 있다면 중복 여부를 확인했어요'
+  ];
+  var ICONS = {
+    gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 13h17M12 9v11"/><path d="M12 9c-1.6-3.2-4-4-5-3s.4 3 5 3zM12 9c1.6-3.2 4-4 5-3s-.4 3-5 3z"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>',
+    heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.6c0 5-7 9.4-7 9.4z"/><path d="M8.5 12h2l1-2 1.5 3.5 1-1.5h2"/></svg>',
+    shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></svg>',
+    loop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>',
+    house:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5.5 10V20h13V10"/><path d="M10 20v-5h4v5"/></svg>'
+  };
+
+  function pickOfficials(job, interest){
+    if (interest === 'money'){
+      if (job === 'biz') return ['sbiz24','nhrp','subsidy24'];
+      if (job === 'parent') return ['subsidy24','bokjiro','hometax'];
+      if (job === 'move') return ['subsidy24','bokjiro','hometax'];
+      return ['subsidy24','hometax','nhis'];
+    }
+    if (interest === 'edu') return ['bokjiro','subsidy24','hometax'];
+    if (interest === 'mov') return job === 'biz' ? ['sbiz24','subsidy24','bokjiro'] : ['subsidy24','bokjiro'];
+    return ['subsidy24','nhis'];
+  }
+
+  function pickCampaigns(job, interest){
+    if (interest === 'edu') return job === 'parent' ? [1,2] : [2,1];
+    if (interest === 'mov') return (job === 'biz' || job === 'move') ? [4,3,6] : [3,6];
+    if (interest === 'life') return job === 'parent' ? [5,1] : [5];
+    /* money */
+    if (job === 'biz') return [4,3];
+    if (job === 'parent') return [1,2];
+    if (job === 'move') return [3,6,4];
+    return [5,3];
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function regionWarn(num, region){
+    if (num !== 2) return '';
+    if (region === 'metro') return '가능 지역 7곳 중 수도권(서울·경기·인천)에서 신청할 수 있어요. 위 지역 외 신청은 승인되지 않아요.';
+    return '가능 지역 7곳 중 부산·울산·양산·김해 권역만 가능해요. 그 밖의 지역은 승인되지 않아요.';
+  }
+
+  function renderOfficials(ids){
+    var box = document.getElementById('officialList');
+    box.innerHTML = ids.map(function(id){
+      var o = OFFICIALS[id];
+      return '<article class="off-card">' +
+        '<div class="off-top"><span class="off-ico">' + ICONS[o.icon] + '</span><span class="off-tag">공식 사이트</span><span class="off-tag">' + esc(o.tag) + '</span></div>' +
+        '<h3>' + esc(o.name) + '</h3>' +
+        '<p>' + esc(o.desc) + '</p>' +
+        '<a class="off-cta" href="' + o.href + '" target="_blank" rel="noopener">' + esc(o.cta) + ' ↗</a>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderCampaigns(nums, region){
+    var box = document.getElementById('campList');
+    box.innerHTML = nums.map(function(n){
+      var c = CAMPAIGNS[n];
+      var regHtml = '';
+      if (c.regions){
+        regHtml = '<div class="camp-reg">' + c.regions.map(function(r){ return '<span class="reg">' + esc(r) + '</span>'; }).join('') + '</div>';
+      }
+      var warn = c.warn || regionWarn(n, region);
+      return '<article class="camp" data-num="' + n + '">' +
+        '<div class="camp-media"><img src="./assets/' + c.img + '" alt="" width="1344" height="756"><span class="num-badge" aria-hidden="true">' + n + '</span></div>' +
+        '<div class="camp-body">' +
+          '<div class="camp-tags"><span class="ctag">' + esc(c.cat) + '</span><span class="ctag">' + esc(c.target) + '</span><span class="ctag ad">광고·제휴</span></div>' +
+          '<h3>' + esc(c.name) + '</h3>' +
+          '<ul class="camp-list">' + c.points.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+          regHtml +
+          (warn ? '<p class="camp-warn">' + esc(warn) + '</p>' : '') +
+          '<div class="camp-actions">' +
+            '<a class="camp-cta" href="' + c.href + '" target="_blank" rel="noopener sponsored">신청 페이지로 이동 <span aria-hidden="true">↗</span></a>' +
+            '<a class="camp-more" href="index.html#detail/' + n + '">상세 보기 <span aria-hidden="true">→</span></a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderChecklist(topNum){
+    var items = CK_BASE.concat(CK[topNum] || []);
+    document.getElementById('checkList').innerHTML = items.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+    var qs = QS[topNum] || QS[1];
+    document.getElementById('questionList').innerHTML = qs.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+    return qs;
+  }
+
+  var currentQs = [];
+
+  function buildResult(){
+    var job = STATE.job, interest = STATE.interest, region = STATE.region;
+    var offs = pickOfficials(job, interest);
+    var camps = pickCampaigns(job, interest, region);
+
+    document.getElementById('resSummary').innerHTML =
+      '<span class="sum-chip"><span class="sl">누구</span>' + esc(LABEL.job[job]) + '</span>' +
+      '<span class="sum-chip"><span class="sl">관심</span>' + esc(LABEL.interest[interest]) + '</span>' +
+      '<span class="sum-chip"><span class="sl">지역</span>' + esc(LABEL.region[region]) + '</span>';
+
+    var subA = {
+      money: '공식 기관 사이트에서 내 조건으로 자격을 직접 확인해 보세요. 자격·금액은 공식 기관 안내가 기준이에요.',
+      edu: '교육급여·교육활동지원비 등 공식 조회 경로부터 확인해 보세요. 자격·금액은 공식 기관 안내가 기준이에요.',
+      mov: '이사·주거 관련 지원 제도는 내 지역·내 조건에 따라 달라요. 공식 조회 서비스에서 자격을 확인해 보세요.',
+      life: '생활비·건강 관련 혜택을 공식 조회 서비스에서 먼저 확인해 보세요. 자격·금액은 공식 기관 안내가 기준이에요.'
+    }[interest];
+    document.getElementById('secASub').textContent = subA;
+
+    var subB = {
+      money: '꿀정보에 준비된 제휴 캠페인(1~6번) 중 지금 답변과 가까운 순서로 골랐어요. 각 카드는 광고·제휴 링크를 포함하며, 상세 보기에서 전체 체크리스트를 볼 수 있어요.',
+      edu: '꿀정보에 준비된 교육·학습 캠페인 중 지금 답변에 맞는 것만 골랐어요. 각 카드는 광고·제휴 링크를 포함해요.',
+      mov: '꿀정보에 준비된 이사·철거 캠페인 중 지금 답변에 맞는 것만 골랐어요. 각 카드는 광고·제휴 링크를 포함해요.',
+      life: '꿀정보에 준비된 자동차·생활렌탈 캠페인 중 지금 답변에 맞는 것만 골랐어요. 각 카드는 광고·제휴 링크를 포함해요.'
+    }[interest];
+    document.getElementById('secBSub').textContent = subB;
+
+    renderOfficials(offs);
+    renderCampaigns(camps, region);
+    currentQs = renderChecklist(camps[0]);
+
+    var rv = document.getElementById('resultView');
+    rv.dataset.job = job; rv.dataset.interest = interest; rv.dataset.region = region;
+    document.getElementById('quizView').hidden = true;
+    rv.hidden = false;
+    document.title = '꿀정보 ClaimSnap — 3문항 매칭 결과';
+    window.scrollTo(0, 0);
+    try { document.getElementById('resultView').focus({preventScroll:true}); } catch(e){}
+  }
+
+  function showQuiz(clear){
+    if (clear) resetState();
+    document.getElementById('resultView').hidden = true;
+    document.getElementById('quizView').hidden = false;
+    document.title = '꿀정보 ClaimSnap — 3문항으로 30초 매칭';
+    window.scrollTo(0, 0);
+  }
+
+  function resetState(){
+    STATE.job = STATE.interest = STATE.region = null;
+    document.querySelectorAll('.opt').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('done','missing','shake'); });
+    var hint = document.getElementById('goHint');
+    hint.classList.remove('warn');
+    hint.textContent = '3문항을 고르면 바로 매칭돼요 · 선택 내용은 저장되지 않아요';
+  }
+
+  function firstMissing(){
+    for (var i = 0; i < STEP_ORDER.length; i++){ if (!STATE[STEP_ORDER[i]]) return STEP_ORDER[i]; }
+    return null;
+  }
+
+  document.addEventListener('click', function(e){
+    var opt = e.target.closest ? e.target.closest('.opt') : null;
+    if (!opt) return;
+    var step = opt.dataset.step, val = opt.dataset.value;
+    STATE[step] = val;
+    document.querySelectorAll('.opt[data-step="' + step + '"]').forEach(function(b){
+      b.setAttribute('aria-pressed', b === opt ? 'true' : 'false');
+    });
+    var stepEl = document.querySelector('.step[data-step="' + step + '"]');
+    stepEl.classList.add('done');
+    stepEl.classList.remove('missing','shake');
+    var hint = document.getElementById('goHint');
+    hint.classList.remove('warn');
+    var left = firstMissing();
+    if (!left){ hint.textContent = '3문항 선택 완료! 아래 버튼을 누르면 바로 매칭돼요'; }
+    else { hint.textContent = '3문항을 고르면 바로 매칭돼요 · 선택 내용은 저장되지 않아요'; }
+  });
+
+  document.getElementById('goResult').addEventListener('click', function(){
+    var miss = firstMissing();
+    if (miss){
+      var stepEl = document.querySelector('.step[data-step="' + miss + '"]');
+      stepEl.classList.add('missing','shake');
+      setTimeout(function(){ stepEl.classList.remove('shake'); }, 380);
+      var hint = document.getElementById('goHint');
+      hint.classList.add('warn');
+      hint.textContent = 'STEP ' + (STEP_ORDER.indexOf(miss) + 1) + ' ' + STEP_NAME[miss] + ' 항목을 먼저 선택해 주세요';
+      var no = stepEl.querySelector('.step-no');
+      stepEl.scrollIntoView({block:'center', behavior:'smooth'});
+      if (no) no.focus && no.focus();
+      return;
+    }
+    buildResult();
+  });
+
+  document.getElementById('editAnswers').addEventListener('click', function(){ showQuiz(false); });
+  document.getElementById('restart').addEventListener('click', function(){ showQuiz(true); });
+  document.getElementById('restartTop').addEventListener('click', function(){ showQuiz(true); });
+
+  document.getElementById('copyQs').addEventListener('click', function(){
+    var btn = this;
+    var text = currentQs.map(function(q, i){ return (i + 1) + '. ' + q; }).join('\n');
+    function done(ok){
+      btn.textContent = ok ? '복사했어요 ✓' : '화면의 질문을 길게 눌러 복사해 주세요';
+      setTimeout(function(){ btn.textContent = '질문 3개 복사'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+    } else { done(false); }
+  });
+})();
+</script>
+</body>
+</html>
